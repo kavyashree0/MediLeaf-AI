@@ -1,0 +1,80 @@
+# MediLeaf AI — .gitignore
+# ==========================
+
+# ── Environment & secrets ──────────────────────────────────────────────────
+.env
+*.env
+.env.*
+!.env.example
+
+# ── Python ────────────────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+*.egg
+.eggs/
+*.whl
+site-packages/
+
+# ── Virtual environments ───────────────────────────────────────────────────
+venv/
+.venv/
+env/
+ENV/
+.conda/
+
+# ── Jupyter / Colab ────────────────────────────────────────────────────────
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# ── Model files — tracked via Git LFS ─────────────────────────────────────
+# Custom CNN (5.3 MB) is small enough for direct commit.
+# MobileNetV2 (13 MB) and EfficientNetB0 (20 MB) use Git LFS.
+# Uncomment the line below to exclude ALL model files if LFS is not set up.
+# models/*.keras
+
+# ── Large binary assets ────────────────────────────────────────────────────
+*.npy
+shap/
+gradcam/
+
+# ── Logs and runtime output ────────────────────────────────────────────────
+*.log
+logs/
+*.out
+
+# ── Google Colab / Drive credentials ──────────────────────────────────────
+*.json
+!package.json
+token.pickle
+credentials.pickle
+drive_credentials/
+
+# ── OS files ──────────────────────────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── IDE / editor ──────────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ── Test artefacts ─────────────────────────────────────────────────────────
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+
+# ── Temporary files ────────────────────────────────────────────────────────
+tmp/
+temp/
+*.tmp
+*.bak

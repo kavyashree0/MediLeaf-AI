@@ -1,0 +1,27 @@
+# MediLeaf AI — Git LFS Tracking
+# =================================
+# Git LFS is used for large binary files that exceed GitHub's
+# recommended 50 MB per-file limit or the 100 MB hard limit.
+#
+# Model file sizes (from audit):
+#   custom_cnn_retrained_best.keras      5.3 MB  — direct commit OK
+#   mobilenetv2_retrained_final.keras   13.0 MB  — LFS recommended
+#   efficientnetb0_retrained_final.keras 20.0 MB  — LFS recommended
+#
+# To initialise LFS in a fresh clone:
+#   git lfs install
+#   git lfs pull
+
+# ── Keras model files ─────────────────────────────────────────────────────
+models/*.keras filter=lfs diff=lfs merge=lfs -text
+
+# ── NumPy binary files (SHAP background) ──────────────────────────────────
+shap/*.npy filter=lfs diff=lfs merge=lfs -text
+
+# ── Notebook outputs and large binary assets ──────────────────────────────
+*.png filter=lfs diff=lfs merge=lfs -text
+*.jpg filter=lfs diff=lfs merge=lfs -text
+*.jpeg filter=lfs diff=lfs merge=lfs -text
+
+# ── Explicitly exclude small PNGs that should stay as regular files ───────
+# (none at this stage — all plot outputs are generated at runtime)
