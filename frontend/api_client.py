@@ -36,6 +36,11 @@ logger = logging.getLogger(__name__)
 
 API_BASE_URL: str = os.getenv("API_BASE_URL", "http://localhost:8000").rstrip("/")
 
+# On Render, the fromService property in render.yaml sets API_BASE_URL to
+# the backend's internal host (without scheme). Add https:// if needed.
+if API_BASE_URL and not API_BASE_URL.startswith("http"):
+    API_BASE_URL = "https://" + API_BASE_URL
+
 # Timeouts in seconds
 TIMEOUT_FAST: int   = int(os.getenv("API_TIMEOUT_FAST",  "30"))   # health, models, predict
 TIMEOUT_GRADCAM: int = int(os.getenv("API_TIMEOUT_GRADCAM", "120"))  # Grad-CAM

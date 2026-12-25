@@ -39,6 +39,23 @@ GRADCAM_DIR: str = os.getenv(
 )
 
 # --------------------------------------------------
+# Hugging Face Hub — model file storage for Render
+# --------------------------------------------------
+
+# HF repo containing the trained .keras files and shap .npy file.
+# Set this in Render's environment variables.
+# Example: "kavyashree0/medileaf-models"
+HF_REPO_ID: str = os.getenv("HF_REPO_ID", "")
+
+# Optional HF token — only needed for private repositories.
+HF_TOKEN: str = os.getenv("HF_TOKEN", "")
+
+# Local directory where downloaded model files are cached.
+# On Render: /tmp/medileaf_models (ephemeral, re-downloaded each deploy)
+# On Colab / local: set MODEL_DIR directly instead.
+MODEL_CACHE_DIR: str = os.getenv("MODEL_CACHE_DIR", "/tmp/medileaf_models")
+
+# --------------------------------------------------
 # API server settings
 # --------------------------------------------------
 

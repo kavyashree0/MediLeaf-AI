@@ -34,3 +34,6 @@ streamlit>=1.35.0
 
 # ── HTTP client (frontend → backend communication) ─────────────────────────
 requests>=2.31.0
+
+# ── Hugging Face Hub — model file download for Render deployment ────────────
+huggingface-hub>=0.23.0

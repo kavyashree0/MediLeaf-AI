@@ -1,0 +1,67 @@
+# MediLeaf AI — Render Blueprint
+# ================================
+# Defines two services:
+#   1. medileaf-backend  — FastAPI (Python)
+#   2. medileaf-frontend — Streamlit (Python)
+#
+# Deploy: connect this repo at https://dashboard.render.com
+# → New → Blueprint → select kavyashree0/MediLeaf-AI
+#
+# Required environment variables to set in Render dashboard
+# (marked envVarKey below — set their values in the UI):
+#   HF_REPO_ID   — your Hugging Face model repo, e.g. kavyashree0/medileaf-models
+#   HF_TOKEN     — only if your HF repo is private
+#
+# The frontend API_BASE_URL is set automatically from the backend service URL.
+
+services:
+
+  # ── FastAPI Backend ────────────────────────────────────────────────────
+  - type: web
+    name: medileaf-backend
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: HF_REPO_ID
+        sync: false          # set manually in Render dashboard
+      - key: HF_TOKEN
+        sync: false          # set manually — only needed for private HF repos
+      - key: MODEL_CACHE_DIR
+        value: /tmp/medileaf_models
+      - key: GRADCAM_DIR
+        value: /tmp/gradcam
+      - key: PYTHON_VERSION
+        value: "3.10.12"
+
+  # ── Streamlit Frontend ─────────────────────────────────────────────────
+  - type: web
+    name: medileaf-frontend
+    runtime: python
+    region: oregon
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: >
+      streamlit run frontend/app.py
+      --server.port $PORT
+      --server.address 0.0.0.0
+      --server.headless true
+      --server.enableCORS false
+      --server.enableXsrfProtection false
+    envVars:
+      - key: API_BASE_URL
+        fromService:
+          name: medileaf-backend
+          type: web
+          property: host
+      - key: API_TIMEOUT_FAST
+        value: "60"
+      - key: API_TIMEOUT_GRADCAM
+        value: "180"
+      - key: API_TIMEOUT_SHAP
+        value: "600"
+      - key: PYTHON_VERSION
+        value: "3.10.12"
